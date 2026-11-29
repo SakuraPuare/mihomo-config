@@ -1,11 +1,11 @@
 # ============================================================
-# entry-gateway.yaml —— 网关差异段(iptables REDIRECT 模式)
+# entry-gateway.yaml —— 网关差异段(iptables mangle TPROXY 模式)
 # build.sh 会把 __CONTROLLER_SECRET__ 替换成 secrets.local.env 的真实值
 # ============================================================
 
-# VyOS iptables REDIRECT 把 LAN TCP 重定向到此端口
-# ⚠️ 不能用 tproxy-port: VyOS kernel 6.18 的 nft_tproxy socket lookup 有 bug
-redir-port: 12345
+# VyOS iptables mangle TPROXY + fwmark 策略路由把 LAN 流量送入此端口(2026-11-30 由 redir-port 切换)。
+# ⚠️ redir-port 与 tproxy-port 互斥且热重载切不了,换模式必须重启 + 死人开关。
+tproxy-port: 12345
 mixed-port: 7890
 allow-lan: true
 bind-address: "*"
@@ -16,6 +16,6 @@ external-controller: :9999
 external-ui: ui
 secret: "__CONTROLLER_SECRET__"
 
-# tun 在网关不启用(走 iptables REDIRECT)
+# tun 在网关不启用(走 iptables -t mangle TPROXY)
 tun:
   enable: false
