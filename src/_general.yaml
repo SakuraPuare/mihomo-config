@@ -91,6 +91,8 @@ dns:
     # __GATEWAY_ONLY_START__
     - "+.sakurapuare.com"
     - "+.shuyingapp.cn"
+    # 隧道边缘必须拿真 IP:否则客户端拨 fake-ip 会再进 mihomo 进程
+    - "+.argotunnel.com"
     # __GATEWAY_ONLY_END__
     # __CUSTOM_DIRECT_FILTER__  (build.sh 注入 custom-direct.list 的 fake-ip-filter 条目)
     - "localhost.ptlogin2.qq.com"
